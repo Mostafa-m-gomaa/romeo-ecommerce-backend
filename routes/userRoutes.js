@@ -1,0 +1,12 @@
+const expressU = require('express');
+const routerU = expressU.Router();
+const user = require('../controllers/userController');
+const { protect, requireRole } = require('../middlewares/auth');
+routerU.get('/me', protect, user.getMe);
+routerU.patch('/me', protect, user.updateMe);
+routerU.post('/me/addresses', protect, user.addAddress);
+routerU.delete('/me/addresses/:addressId', protect, user.deleteAddress);
+routerU.get('/', protect, requireRole('admin'), user.listUsers);
+routerU.patch('/:id/role', protect, requireRole('admin'), user.updateUserRole);
+routerU.delete('/:id', protect, requireRole('admin'), user.deleteUser);
+module.exports = routerU;
